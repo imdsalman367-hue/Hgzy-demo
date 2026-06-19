@@ -1,0 +1,49 @@
+u<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <title>কালার ট্রেডিং সচেতনতা ডেমো</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background-color: #1e1e1e; color: white; padding: 50px; }
+        .btn { padding: 15px 30px; font-size: 18px; margin: 10px; cursor: pointer; border: none; border-radius: 5px; }
+        .red { background-color: #ff4d4d; color: white; }
+        .green { background-color: #2ecc71; color: white; }
+        #result { margin-top: 30px; font-size: 24px; font-weight: bold; }
+        .alert { color: #f1c40f; font-size: 16px; margin-top: 40px; border-top: 1px solid #444; padding-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <h2>ভুয়া কালার ট্রেডিং সিমুলেটর</h2>
+    <p>নিচের যেকোনো একটি রঙ সিলেক্ট করুন (এটি শুধু মানুষকে বোঝানোর জন্য ডেমো):</p>
+    
+    <button class="btn red" onclick="playGame('Red')">Red (লাল)</button>
+    <button class="btn green" onclick="playGame('Green')">Green (সবুজ)</button>
+
+    <div id="result"></div>
+
+    <div class="alert">
+        <strong>সচেতনতা বার্তা:</strong> এই ডেমোটি প্রমাণ করে যে, কালার ট্রেডিং সাইটের মালিক চাইলে ব্যাক-এন্ড কোড দিয়ে যেকোনো সময় আপনাকে হারিয়ে দিতে পারে। এখানে কোনো ভাগ্য বা আসল ট্রেডিং কাজ করে না।
+    </div>
+
+    <script>
+        // এই ভেরিয়েবলটি দিয়ে নির্ধারণ করা হয় ইউজার জিতবে নাকি হারবে (মালিকের নিয়ন্ত্রণ)
+        // এটি আসল সাইটগুলোর পেছনের অ্যালগরিদমের একটি ছোট রূপ
+        let adminControlsWinning = false; 
+
+        function playGame(userChoice) {
+            let resultDiv = document.getElementById('result');
+            
+            // যদি অ্যাডমিন চায় ইউজার সবসময় হারবে:
+            if (!adminControlsWinning) {
+                let winningColor = userChoice === 'Red' ? 'Green' : 'Red';
+                resultDiv.innerHTML = `<span style="color: #ff4d4d;">আপনি হেরেছেন!</span><br>আসল রঙ ছিল: ${winningColor}<br><small style="color:#aaa;">(সিস্টেম ইচ্ছে করেই আপনাকে হারিয়ে দিয়েছে)</small>`;
+            } else {
+                // শুরুতে বিশ্বাস অর্জনের জন্য হয়তো জিতিয়ে দেওয়া হয়
+                resultDiv.innerHTML = `<span style="color: #2ecc71;">আপনি জিতেছেন!</span><br>আসল রঙ ছিল: ${userChoice}`;
+            }
+        }
+    </script>
+
+</body>
+</html>
